@@ -1,0 +1,75 @@
+{
+  "name": "musugar",
+  "displayName": "μSugar Language",
+  "description": "Syntax highlighting and autocompletion for the μSugar extensible language (APEG)",
+  "version": "0.0.1",
+  "publisher": "tu-nombre",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tu-usuario/musugar-vscode"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "musugar",
+        "aliases": [
+          "μSugar",
+          "musugar"
+        ],
+        "extensions": [
+          ".sugar"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "musugar",
+        "scopeName": "source.musugar",
+        "path": "./syntaxes/musugar.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "musugar.showAST",
+        "title": "μSugar: Mostrar árbol de derivación (AST)"
+      }
+    ],
+    "configuration": {
+      "title": "μSugar",
+      "properties": {
+        "musugar.haskellProjectPath": {
+          "type": "string",
+          "default": "/home/rola/zedprojects/APEGHaskell-mine",
+          "description": "Ruta a la carpeta del proyecto Haskell (donde está stack.yaml) que contiene el parser APEG."
+        },
+        "musugar.useExtendedGrammar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Usar la gramática extendida (repeat/until, unless). Si está desactivado, usa solo la gramática base."
+        }
+      }
+    }
+  },
+  "activationEvents": [
+    "onLanguage:musugar"
+  ],
+  "main": "./out/extension.js",
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}

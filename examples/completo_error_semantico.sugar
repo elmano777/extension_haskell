@@ -1,0 +1,23 @@
+{
+  x := 5;
+  y := 0;
+  read(z);
+
+  if(x = 5) {
+    print(x);
+  }
+
+  loop(y < 3) {
+    print(y);
+    y := y + 1;
+  }
+
+  repeat {
+    print(w);
+    z := z - 1;
+  } until ( z = 0 );
+
+  unless ( x = 0 ) {
+    print(x);
+  }
+}
